@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KATHY V. RUADO — Programmer Portfolio (Pink & Violet)</title>
+  <meta name="description" content="Programmer & Software Analyst — projects, skills, insights, and contact for KATHY V. RUADO."/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:#0A0E16;
+      --panel:#0E1422;
+      --panel-2:#0B1020;
+      --ink:#F7F3FF;          /* a touch softer for pink/violet */
+      --muted:#C9C3D8;        /* soft slate-lilac */
+      --grid:#1B2439;
+      --border:rgba(216,191,216,.22); /* lilac border */
+      /* New light pink & violet accents */
+      --c1:#B794F4;  /* violet (soft) */
+      --c2:#F9A8D4;  /* light pink */
+      --c3:#D8B4FE;  /* light violet */
+      --c4:#FBCFE8;  /* extra light pink */
+      --error:#FCA5A5;
+      --ok:#86EFAC;
+      --accent:#E9D5FF;
+      --glass: rgba(255,255,255,0.05);
+    }
+    html,body{background:var(--bg); color:var(--ink);}
+    body{font-family: "Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;}
+    .font-mono{font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;}
+
+    /* Programmer background updated hues */
+    .grid-bg{
+      position: fixed; inset:0; z-index:0; pointer-events:none;
+      background:
+        linear-gradient(0deg, rgba(255,255,255,.03) 1px, transparent 1px) 0 0/ 48px 48px,
+        linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px) 0 0/ 48px 48px;
+      opacity:.35;
+    }
+    .glow-dots{
+      position:fixed; inset:0; z-index:0; pointer-events:none;
+      background:
+        radial-gradient(600px 300px at 20% 0%, rgba(183,148,244,.20), transparent 60%),
+        radial-gradient(600px 300px at 80% 100%, rgba(249,168,212,.16), transparent 60%);
+    }
+    .code-rain{
+      position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; opacity:.08;
+    }
+    .rain-col{
+      position:absolute; top:-120%; width:2px; background:linear-gradient(to bottom, transparent, rgba(249,168,212,.9));
+      filter: blur(.5px);
+      animation: fall linear infinite;
+    }
+    @keyframes fall{ 0%{ transform: translateY(-120%);} 100%{ transform: translateY(120%);} }
+
+    /* Header bar */
+    .bar{
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .tab-btn{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: var(--muted);
+      transition: .2s ease;
+    }
+    .tab-btn:hover{ color:#fff; background:rgba(255,255,255,0.05); }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--c2), var(--c1));
+      color: #160B1A;
+      font-weight:700;
+      border-radius:12px;
+      padding:10px 16px;
+      transition: .2s ease;
+      border: none;
+      box-shadow: 0 8px 30px rgba(249,168,212,.22);
+    }
+    .btn-primary:hover{ filter: brightness(.98); transform: translateY(-1px); }
+    .btn{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--ink);
+      border-radius:12px;
+      padding:10px 14px;
+      transition:.2s ease;
+    }
+    .btn:hover{ background: rgba(255,255,255,0.06); transform: translateY(-1px); }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      border:1px solid var(--border);
+      border-radius:18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .float{ transition: transform .25s ease, box-shadow .25s ease; }
+    .float:hover{ transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,.45); }
+
+    .title{ line-height:1.1; letter-spacing:.02em; }
+    .gradient-text{
+      background: linear-gradient(90deg, var(--c2), var(--c1));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+
+    .k{ color: #C7D2FE; }
+    .s{ color: #FBCFE8; }
+    .fn{ color: #D8B4FE; }
+    .pr{ color: #F9A8D4; }
+
+    .caret:after{ content:"▍"; margin-left:6px; color:var(--c2); animation: blink 1s steps(1) infinite; }
+    @keyframes blink{ 50%{opacity:0;} }
+
+    .backdrop{ background: rgba(12,8,18,.6); backdrop-filter: blur(10px); }
+
+    /* Preloader — terminal with new hues */
+    .preloader{
+      position:fixed; inset:0; z-index:60; display:grid; place-items:center;
+      background: radial-gradient(1200px 500px at 50% -10%, rgba(183,148,244,.18), transparent 60%), rgba(8,6,14,.9);
+      transition: opacity .45s ease, visibility .45s ease;
+    }
+    .preloader.hidden{ opacity:0; visibility:hidden; }
+    .term{ width:min(560px, 92vw); border-radius:14px; border:1px solid var(--border); background: #0C0A16; box-shadow: 0 20px 60px rgba(0,0,0,.5); overflow:hidden; }
+    .term-head{ display:flex; align-items:center; gap:8px; padding:8px 12px; border-bottom:1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); }
+    .dot{ width:10px; height:10px; border-radius:9999px; }
+    .d1{ background:#FB7185; } .d2{ background:#FBB6CE; } .d3{ background:#A78BFA; }
+    .term-body{ padding:16px; font-family: "JetBrains Mono", monospace; font-size:12.5px; color:#FDE2FF; }
+    .cursor{ display:inline-block; width:8px; background: var(--c2); animation: blink 1s steps(1) infinite; }
+    .ring{ margin:14px auto 6px; width:88px; height:88px; border-radius:9999px;
+      background: conic-gradient(var(--c2) 0 60%, rgba(255,255,255,.08) 60% 100%); mask: radial-gradient(farthest-side, transparent 58%, #000 60%); animation: spin 1.6s linear infinite; }
+    @keyframes spin{ to{ transform: rotate(360deg);} }
+
+    .input{ width:100%; padding:12px 14px; border-radius:12px; background: rgba(255,255,255,0.03); border:1px solid var(--border); color:var(--ink); outline:none; }
+    .input:focus{ border-color: rgba(249,168,212,.5); box-shadow: 0 0 0 2px rgba(249,168,212,.15) inset; }
+
+    @media print{ .no-print{display:none!important} body{background:#fff; color:#000} }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- Programmer background -->
+  <div class="glow-dots"></div>
+  <div class="grid-bg"></div>
+  <div class="code-rain" id="rain"></div>
+
+  <!-- Preloader -->
+  <div id="preloader" class="preloader">
+    <div class="term">
+      <div class="term-head">
+        <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+        <span class="ml-2 text-xs font-mono text-[var(--muted)]">terminal — kathy@portfolio:~</span>
+      </div>
+      <div class="term-body">
+        <div><span style="color:var(--c2)">$</span> boot <span class="s">"workspace"</span> --profile=<span class="s">"programmer"</span></div>
+        <div><span style="color:var(--c2)">$</span> link <span class="fn">apis</span> <span class="pr">--contracts</span></div>
+        <div><span style="color:var(--c2)">$</span> warm <span class="fn">cache</span> <span class="pr">--assets</span></div>
+        <div class="ring"></div>
+        <div class="mt-2"><span style="color:var(--c2)">$</span> status <span class="pr">--ready</span> <span class="cursor">&nbsp;</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="bar sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="h-7 w-7 rounded-md" style="background:linear-gradient(135deg,var(--c2),var(--c1)); box-shadow:0 0 24px rgba(249,168,212,.35)"></div>
+        <span class="text-sm text-[var(--muted)] font-mono">KVR • portfolio</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-2">
+        <a href="#about" class="tab-btn nav-link">about.md</a>
+        <a href="#projects" class="tab-btn nav-link">projects.ts</a>
+        <a href="#skills" class="tab-btn nav-link">skills.json</a>
+        <a href="#experience" class="tab-btn nav-link">experience.log</a>
+        <a href="#blog" class="tab-btn nav-link">insights.md</a>
+        <a href="#contact" class="tab-btn nav-link">contact.yml</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="themeBtn" class="btn no-print text-[var(--ink)]">Reduce glow</button>
+        <a href="#contact" class="btn-primary nav-link no-print">Hire Me</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero (centered) -->
+  <section class="relative">
+    <div class="max-w-5xl mx-auto px-6 pt-16 md:pt-24 pb-16 md:pb-24">
+      <div class="flex flex-col items-center text-center gap-10">
+        <!-- Profile card centered -->
+        <div class="card rounded-2xl p-6 w-full max-w-md">
+          <div class="grid place-items-center">
+            <div class="relative w-48 h-56 md:w-56 md:h-64 rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--panel-2)]">
+              <img id="profileImg" alt="Profile photo" class="w-full h-full object-cover hidden"
+                   onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+              <div id="profileFallback" class="absolute inset-0 p-5">
+                <pre class="text-[11.5px] text-[var(--muted)] font-mono leading-5">
+<span class="k">const</span> me <span class="k">=</span> <span class="k">{</span>
+  name<span class="k">:</span> <span class="s">"KATHY V. RUADO"</span>,
+  role<span class="k">:</span> <span class="s">"Programmer & Analyst"</span>,
+  stack<span class="k">:</span> [<span class="s">"Go"</span>, <span class="s">"TS"</span>, <span class="s">"Python"</span>]
+<span class="k">}</span>;
+                </pre>
+              </div>
+              <label for="profileInput" class="no-print absolute -bottom-4 left-1/2 -translate-x-1/2 btn-primary text-xs">Change Photo</label>
+              <input id="profileInput" type="file" accept="image/*" class="hidden"/>
+            </div>
+          </div>
+          <div class="mt-6 text-center text-sm" style="color:var(--muted)">Currently exploring</div>
+          <div id="typewriter" class="mt-1 text-center font-mono text-lg" style="color:var(--c2)"></div>
+        </div>
+
+        <!-- Name and headline centered -->
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-[var(--border)] bg-[rgba(255,255,255,.03)] text-xs font-mono" style="color:var(--c2)">
+            ● AVAILABLE FOR SELECT PROJECTS
+          </span>
+          <h1 class="mt-5 title text-4xl md:text-6xl font-extrabold">
+            KATHY V. RUADO
+            <span class="block gradient-text">Programmer & Software Analyst</span>
+          </h1>
+          <p class="mt-4" style="color:var(--muted)">
+            I build reliable platforms, elegant APIs, and crisp UIs. Pragmatic analysis, clean architecture, and a hint of delight.
+          </p>
+
+          <!-- Metrics centered -->
+          <div class="mt-8 grid grid-cols-3 gap-4">
+            <div class="card rounded-xl p-4 text-center">
+              <div class="text-2xl font-bold" style="color:var(--c2)">7+</div>
+              <div class="text-xs font-mono" style="color:var(--muted)">years</div>
+            </div>
+            <div class="card rounded-xl p-4 text-center">
+              <div class="text-2xl font-bold" style="color:var(--c1)">45+</div>
+              <div class="text-xs font-mono" style="color:var(--muted)">projects</div>
+            </div>
+            <div class="card rounded-xl p-4 text-center">
+              <div class="text-2xl font-bold" style="color:var(--c3)">12</div>
+              <div class="text-xs font-mono" style="color:var(--muted)">certs</div>
+            </div>
+          </div>
+
+          <!-- CTAs centered -->
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a href="#projects" class="btn-primary nav-link">Explore Projects</a>
+            <button id="downloadCV" class="btn">Download CV (PDF)</button>
+            <button id="copyEmail" class="btn">Copy Email</button>
+          </div>
+
+          <!-- Socials centered -->
+          <div class="mt-6 flex items-center justify-center gap-3">
+            <a class="btn" href="#" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">X/Twitter</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">Medium</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="card rounded-2xl p-8">
+        <div class="flex flex-col md:flex-row gap-10">
+          <div class="md:w-2/3">
+            <h2 class="title text-3xl md:text-4xl font-extrabold">About</h2>
+            <p class="mt-4" style="color:var(--muted)">
+              Systems-first and user-focused. I enjoy clean APIs, robust data flows, and UIs that behave well under real-world latency.
+            </p>
+            <ul class="mt-6 grid sm:grid-cols-2 gap-3 text-sm" style="color:var(--ink)">
+              <li>• Systems Analysis & Design</li>
+              <li>• API & Platform Engineering</li>
+              <li>• Cloud & CI/CD</li>
+              <li>• Frontend Engineering</li>
+            </ul>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <span class="btn text-xs">Remote-friendly</span>
+              <span class="btn text-xs">Timezone: UTC+8</span>
+              <span class="btn text-xs">Speaks EN / FIL</span>
+            </div>
+          </div>
+          <div class="md:w-1/3">
+            <div class="grid grid-cols-3 gap-4">
+              <div class="rounded-full aspect-square" style="background:conic-gradient(var(--c2) 78%, rgba(255,255,255,.08) 0); mask:radial-gradient(farthest-side, transparent 62%, #000 63%);"></div>
+              <div class="rounded-full aspect-square" style="background:conic-gradient(var(--c1) 62%, rgba(255,255,255,.08) 0); mask:radial-gradient(farthest-side, transparent 62%, #000 63%);"></div>
+              <div class="rounded-full aspect-square" style="background:conic-gradient(var(--c3) 88%, rgba(255,255,255,.08) 0); mask:radial-gradient(farthest-side, transparent 62%, #000 63%);"></div>
+            </div>
+            <div class="mt-4 text-xs" style="color:var(--muted)">Skill rings show relative strengths this year.</div>
+            <button id="viewResume" class="mt-6 w-full btn">Open Interactive Resume</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 class="title text-3xl md:text-4xl font-extrabold">Projects</h2>
+          <p class="mt-2" style="color:var(--muted)">A selection across systems, data, and interfaces.</p>
+        </div>
+        <div class="flex items-center gap-2 no-print">
+          <button data-filter="all" class="tab-btn tab-active">all</button>
+          <button data-filter="backend" class="tab-btn">backend</button>
+          <button data-filter="frontend" class="tab-btn">frontend</button>
+          <button data-filter="data" class="tab-btn">data</button>
+        </div>
+      </div>
+
+      <div id="projectGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="project card rounded-2xl p-5 float" data-tags="frontend">
+          <div class="flex items-center justify-between">
+            <div class="text-[11px] font-mono" style="color:var(--muted)">Frontend</div>
+            <span class="px-2 py-0.5 rounded bg-[rgba(216,180,254,.15)] text-[11px] border border-[var(--border)]" style="color:var(--c3)">React</span>
+          </div>
+          <h3 class="mt-3 text-lg font-semibold">HoloDash UI Kit</h3>
+          <p class="mt-2 text-sm" style="color:var(--muted)">Motion-first dashboard components with theme APIs.</p>
+          <div class="mt-4 flex items-center gap-2">
+            <button class="btn text-sm btn-case" data-id="p1">View Case</button>
+            <a class="btn text-sm" href="#" target="_blank" rel="noopener">Live</a>
+          </div>
+        </article>
+
+        <article class="project card rounded-2xl p-5 float" data-tags="backend data">
+          <div class="flex items-center justify-between">
+            <div class="text-[11px] font-mono" style="color:var(--muted)">Backend • Data</div>
+            <span class="px-2 py-0.5 rounded bg-[rgba(249,168,212,.15)] text-[11px] border border-[var(--border)]" style="color:var(--c2)">Go</span>
+          </div>
+          <h3 class="mt-3 text-lg font-semibold">StreamCraft ETL</h3>
+          <p class="mt-2 text-sm" style="color:var(--muted)">Realtime ETL with streaming validation and autoscaling.</p>
+          <div class="mt-4 flex items-center gap-2">
+            <button class="btn text-sm btn-case" data-id="p2">View Case</button>
+            <a class="btn text-sm" href="#" target="_blank" rel="noopener">Repo</a>
+          </div>
+        </article>
+
+        <article class="project card rounded-2xl p-5 float" data-tags="data">
+          <div class="flex items-center justify-between">
+            <div class="text-[11px] font-mono" style="color:var(--muted)">Data</div>
+            <span class="px-2 py-0.5 rounded bg-[rgba(249,168,212,.15)] text-[11px] border border-[var(--border)]" style="color:var(--c2)">Python</span>
+          </div>
+          <h3 class="mt-3 text-lg font-semibold">InsightWeave</h3>
+          <p class="mt-2 text-sm" style="color:var(--muted)">Anomaly detection with interpretable signals.</p>
+          <div class="mt-4 flex items-center gap-2">
+            <button class="btn text-sm btn-case" data-id="p3">View Case</button>
+            <a class="btn text-sm" href="#" target="_blank" rel="noopener">Docs</a>
+          </div>
+        </article>
+
+        <article class="project card rounded-2xl p-5 float" data-tags="frontend backend">
+          <div class="flex items-center justify-between">
+            <div class="text-[11px] font-mono" style="color:var(--muted)">Full‑stack</div>
+            <span class="px-2 py-0.5 rounded bg-[rgba(183,148,244,.15)] text-[11px] border border-[var(--border)]" style="color:var(--c1)">Next.js</span>
+          </div>
+          <h3 class="mt-3 text-lg font-semibold">SpecForge</h3>
+          <p class="mt-2 text-sm" style="color:var(--muted)">Live API spec editor with contract tests.</p>
+          <div class="mt-4 flex items-center gap-2">
+            <button class="btn text-sm btn-case" data-id="p4">View Case</button>
+            <a class="btn text-sm" href="#" target="_blank" rel="noopener">Live</a>
+          </div>
+        </article>
+
+        <article class="project card rounded-2xl p-5 float" data-tags="backend">
+          <div class="flex items-center justify-between">
+            <div class="text-[11px] font-mono" style="color:var(--muted)">Backend</div>
+            <span class="px-2 py-0.5 rounded bg-[rgba(251,207,232,.15)] text-[11px] border border-[var(--border)]" style="color:var(--c4)">Rust</span>
+          </div>
+          <h3 class="mt-3 text-lg font-semibold">QuantaQueue</h3>
+          <p class="mt-2 text-sm" style="color:var(--muted)">Low-latency job queue with priority lanes.</p>
+          <div class="mt-4 flex items-center gap-2">
+            <button class="btn text-sm btn-case" data-id="p5">View Case</button>
+            <a class="btn text-sm" href="#" target="_blank" rel="noopener">Repo</a>
+          </div>
+        </article>
+
+        <article class="project card rounded-2xl p-5 float" data-tags="frontend data">
+          <div class="flex items-center justify-between">
+            <div class="text-[11px] font-mono" style="color:var(--muted)">Data Viz</div>
+            <span class="px-2 py-0.5 rounded bg-[rgba(236,72,153,.15)] text-[11px] border border-[var(--border)]" style="color:var(--c2)">D3</span>
+          </div>
+          <h3 class="mt-3 text-lg font-semibold">PulseBoard</h3>
+          <p class="mt-2 text-sm" style="color:var(--muted)">Real-time org metrics with narrative insights.</p>
+          <div class="mt-4 flex items-center gap-2">
+            <button class="btn text-sm btn-case" data-id="p6">View Case</button>
+            <a class="btn text-sm" href="#" target="_blank" rel="noopener">Live</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="title text-3xl md:text-4xl font-extrabold">Skills Matrix</h2>
+      <p class="mt-2" style="color:var(--muted)">Drag the sliders to adjust current emphasis.</p>
+
+      <div class="mt-8 grid md:grid-cols-2 gap-6">
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <div class="text-[var(--ink)]">Backend Architecture</div>
+            <div class="text-sm font-mono" id="val-backend" style="color:var(--c2)">86%</div>
+          </div>
+          <input id="range-backend" type="range" min="0" max="100" value="86" class="w-full mt-3 accent-pink-300">
+          <div class="mt-4 h-2 rounded-full bg-[rgba(255,255,255,.06)] overflow-hidden">
+            <div id="bar-backend" class="h-full" style="width:86%; background: linear-gradient(90deg, var(--c2), var(--c1))"></div>
+          </div>
+          <div class="mt-3 text-xs" style="color:var(--muted)">Microservices, gRPC, event-driven systems</div>
+        </div>
+
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <div class="text-[var(--ink)]">Frontend Engineering</div>
+            <div class="text-sm font-mono" id="val-frontend" style="color:var(--c1)">80%</div>
+          </div>
+          <input id="range-frontend" type="range" min="0" max="100" value="80" class="w-full mt-3 accent-purple-300">
+          <div class="mt-4 h-2 rounded-full bg-[rgba(255,255,255,.06)] overflow-hidden">
+            <div id="bar-frontend" class="h-full" style="width:80%; background: linear-gradient(90deg, var(--c1), var(--c3))"></div>
+          </div>
+          <div class="mt-3 text-xs" style="color:var(--muted)">Design systems, performance, a11y</div>
+        </div>
+
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <div class="text-[var(--ink)]">Data & Analytics</div>
+            <div class="text-sm font-mono" id="val-data" style="color:var(--c3)">76%</div>
+          </div>
+          <input id="range-data" type="range" min="0" max="100" value="76" class="w-full mt-3 accent-purple-200">
+          <div class="mt-4 h-2 rounded-full bg-[rgba(255,255,255,.06)] overflow-hidden">
+            <div id="bar-data" class="h-full" style="width:76%; background: linear-gradient(90deg, var(--c3), var(--c4))"></div>
+          </div>
+          <div class="mt-3 text-xs" style="color:var(--muted)">ETL, observability, experiment design</div>
+        </div>
+
+        <div class="card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <div class="text-[var(--ink)]">DevOps & Cloud</div>
+            <div class="text-sm font-mono" id="val-devops" style="color:var(--c4)">69%</div>
+          </div>
+          <input id="range-devops" type="range" min="0" max="100" value="69" class="w-full mt-3 accent-pink-200">
+          <div class="mt-4 h-2 rounded-full bg-[rgba(255,255,255,.06)] overflow-hidden">
+            <div id="bar-devops" class="h-full" style="width:69%; background: linear-gradient(90deg, var(--c4), var(--c2))"></div>
+          </div>
+          <div class="mt-3 text-xs" style="color:var(--muted)">K8s, IaC, CI/CD pipelines</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="title text-3xl md:text-4xl font-extrabold">Experience</h2>
+      <p class="mt-2" style="color:var(--muted)">Snapshot of roles and outcomes.</p>
+
+      <div class="mt-8 card rounded-2xl p-6 md:p-8">
+        <ol class="space-y-10">
+          <li>
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+              <div class="font-semibold">Senior Software Analyst — NovaSystems</div>
+              <div class="text-xs" style="color:var(--muted)">2022 — Present</div>
+            </div>
+            <p class="mt-2 text-sm" style="color:var(--muted)">Redesigned core systems, -38% incidents. Led SLOs and tracing.</p>
+            <div class="mt-3 flex flex-wrap gap-2 text-[11px]">
+              <span class="btn text-xs">Go</span><span class="btn text-xs">K8s</span><span class="btn text-xs">Grafana</span>
+            </div>
+          </li>
+          <li>
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+              <div class="font-semibold">Software Engineer — OrbitLabs</div>
+              <div class="text-xs" style="color:var(--muted)">2019 — 2022</div>
+            </div>
+            <p class="mt-2 text-sm" style="color:var(--muted)">Built multi-tenant APIs and modular UI. p95 from 480ms → 120ms.</p>
+            <div class="mt-3 flex flex-wrap gap-2 text-[11px]">
+              <span class="btn text-xs">Node</span><span class="btn text-xs">Postgres</span><span class="btn text-xs">React</span>
+            </div>
+          </li>
+          <li>
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+              <div class="font-semibold">Junior Developer — ByteWorks</div>
+              <div class="text-xs" style="color:var(--muted)">2017 — 2019</div>
+            </div>
+            <p class="mt-2 text-sm" style="color:var(--muted)">Shipped features and refactors; -24% error budget burn.</p>
+            <div class="mt-3 flex flex-wrap gap-2 text-[11px]">
+              <span class="btn text-xs">Python</span><span class="btn text-xs">Redis</span><span class="btn text-xs">Docker</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications / Awards / Speaking -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="card rounded-2xl p-6">
+          <div class="text-sm font-mono" style="color:var(--muted)">certifications.yml</div>
+          <ul class="mt-3 space-y-2 text-sm" style="color:var(--ink)">
+            <li>• AWS Solutions Architect Associate</li>
+            <li>• GCP Professional Data Engineer</li>
+            <li>• Kubernetes CKA</li>
+          </ul>
+        </div>
+        <div class="card rounded-2xl p-6">
+          <div class="text-sm font-mono" style="color:var(--muted)">awards.json</div>
+          <ul class="mt-3 space-y-2 text-sm" style="color:var(--ink)">
+            <li>• Engineering Excellence Award — 2023</li>
+            <li>• Product Impact Award — 2021</li>
+          </ul>
+        </div>
+        <div class="card rounded-2xl p-6">
+          <div class="text-sm font-mono" style="color:var(--muted)">talks.md</div>
+          <ul class="mt-3 space-y-2 text-sm" style="color:var(--ink)">
+            <li>• Observability First — DevCon Manila</li>
+            <li>• Designing for Latency — PH Tech Summit</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Insights -->
+  <section id="blog" class="py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="title text-3xl md:text-4xl font-extrabold">Insights</h2>
+      <p class="mt-2" style="color:var(--muted)">Notes on reliable systems and humane UIs.</p>
+
+      <div class="mt-8 grid md:grid-cols-3 gap-6" id="insightGrid">
+        <article class="card rounded-2xl p-5 float">
+          <div class="text-[11px] font-mono" style="color:var(--muted)">Reliability</div>
+          <h3 class="mt-2 font-semibold">SLOs That Actually Guide Work</h3>
+          <p class="mt-2 text-sm" style="color:var(--muted)">From dashboards to decisions. A practical path.</p>
+          <button class="mt-3 btn text-sm btn-read" data-article="a1">Read</button>
+        </article>
+        <article class="card rounded-2xl p-5 float">
+          <div class="text-[11px] font-mono" style="color:var(--muted)">Architecture</div>
+          <h3 class="mt-2 font-semibold">Event-Driven Without the Chaos</h3>
+          <p class="mt-2 text-sm" style="color:var(--muted)">Principles that keep streams observable and sane.</p>
+          <button class="mt-3 btn text-sm btn-read" data-article="a2">Read</button>
+        </article>
+        <article class="card rounded-2xl p-5 float">
+          <div class="text-[11px] font-mono" style="color:var(--muted)">UX Engineering</div>
+          <h3 class="mt-2 font-semibold">Latency: The Hidden Design System</h3>
+          <p class="mt-2 text-sm" style="color:var(--muted)">Design around time and you design for trust.</p>
+          <button class="mt-3 btn text-sm btn-read" data-article="a3">Read</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="title text-3xl md:text-4xl font-extrabold">Contact</h2>
+      <p class="mt-2" style="color:var(--muted)">Let’s discuss your project or role. Replies within 24h.</p>
+
+      <div class="card rounded-2xl p-6 md:p-8 mt-8">
+        <div class="text-xs mb-4" style="color:#F9A8D4">Note: This is a demo contact form. It won’t send an email from here. You can publish and connect it to your backend later.</div>
+        <form id="contactForm" class="grid md:grid-cols-2 gap-4">
+          <div class="md:col-span-1">
+            <label class="block text-sm mb-2" style="color:var(--ink)">Name</label>
+            <input required type="text" placeholder="Your name" class="input"/>
+          </div>
+          <div class="md:col-span-1">
+            <label class="block text-sm mb-2" style="color:var(--ink)">Email</label>
+            <input required type="email" placeholder="you@example.com" class="input"/>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm mb-2" style="color:var(--ink)">Subject</label>
+            <input required type="text" placeholder="Project inquiry" class="input"/>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm mb-2" style="color:var(--ink)">Message</label>
+            <textarea required rows="5" placeholder="Tell me a bit about your needs…" class="input"></textarea>
+          </div>
+          <div class="md:col-span-2 flex items-center justify-between">
+            <div class="flex items-center gap-3 text-xs" style="color:var(--muted)">
+              <label class="flex items-center gap-2">
+                <input type="checkbox" class="accent-pink-300">
+                CC me a copy (simulated)
+              </label>
+              <span class="hidden sm:inline">•</span>
+              <span>Avg response: <span style="color:var(--c2)">~12h</span></span>
+            </div>
+            <button class="btn-primary">Send Message</button>
+          </div>
+        </form>
+        <div id="contactToast" class="mt-4 hidden px-4 py-3 rounded-lg" style="background:rgba(134,239,172,.12); color:#D1FAE5; border:1px solid rgba(134,239,172,.35)">
+          Thanks! Your message is saved locally. I’ll follow up shortly.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bar border-t border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-sm" style="color:var(--muted)">
+        © <span id="year"></span> KATHY V. RUADO. All rights reserved.
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="colorMode" class="btn">Dim lights</button>
+        <button id="printBtn" class="btn">Print Resume</button>
+        <a href="#top" class="btn nav-link">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div id="modal" class="fixed inset-0 hidden place-items-center p-6 z-50">
+    <div class="absolute inset-0 backdrop"></div>
+    <div class="relative max-w-3xl w-full card rounded-2xl p-6 md:p-8 bg-[rgba(14,10,18,.96)]">
+      <button id="modalClose" class="absolute top-3 right-3 btn text-sm">Close</button>
+      <h3 id="modalTitle" class="text-2xl font-bold">Case Study</h3>
+      <div id="modalBody" class="mt-3 text-sm space-y-3" style="color:var(--ink)"></div>
+      <div class="mt-6 flex items-center gap-3">
+        <a id="modalPrimary" href="#" target="_blank" rel="noopener" class="btn-primary">Open Link</a>
+        <button id="modalShare" class="btn">Share</button>
+        <button id="modalCopy" class="btn">Copy Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Modal -->
+  <div id="articleModal" class="fixed inset-0 hidden place-items-center p-6 z-50">
+    <div class="absolute inset-0 backdrop"></div>
+    <div class="relative max-w-2xl w-full card rounded-2xl p-6 md:p-8 bg-[rgba(14,10,18,.96)]">
+      <button id="articleClose" class="absolute top-3 right-3 btn text-sm">Close</button>
+      <h3 id="articleTitle" class="text-2xl font-bold">Article</h3>
+      <div id="articleContent" class="mt-3 text-sm space-y-3" style="color:var(--ink)"></div>
+      <div class="mt-6 flex items-center gap-3">
+        <button id="saveArticle" class="btn">Save Offline</button>
+        <button id="shareArticle" class="btn">Share</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Resume Modal -->
+  <div id="resumeModal" class="fixed inset-0 hidden place-items-center p-6 z-50">
+    <div class="absolute inset-0 backdrop"></div>
+    <div class="relative max-w-4xl w-full card rounded-2xl p-6 md:p-8 bg-[rgba(14,10,18,.97)] overflow-hidden">
+      <button id="resumeClose" class="absolute top-3 right-3 btn text-sm">Close</button>
+      <div class="flex flex-col md:flex-row gap-6">
+        <aside class="md:w-64 shrink-0">
+          <div class="text-xl font-bold">Interactive Resume</div>
+          <div class="mt-2 text-xs" style="color:var(--muted)">Drag to reorder highlights</div>
+          <ul id="resumeList" class="mt-4 space-y-2 text-sm">
+            <li draggable="true" class="resume-item px-3 py-2 rounded-lg bg-[rgba(255,255,255,.04)] border border-[var(--border)] cursor-grab">System Redesign @ NovaSystems</li>
+            <li draggable="true" class="resume-item px-3 py-2 rounded-lg bg-[rgba(255,255,255,.04)] border border-[var(--border)] cursor-grab">Multi-tenant API Platform</li>
+            <li draggable="true" class="resume-item px-3 py-2 rounded-lg bg-[rgba(255,255,255,.04)] border border-[var(--border)] cursor-grab">Realtime ETL Pipelines</li>
+          </ul>
+          <button id="exportResume" class="mt-4 w-full btn text-sm">Export JSON</button>
+        </aside>
+        <div class="flex-1">
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="card rounded-xl p-4">
+              <div class="text-xs" style="color:var(--muted)">Primary Stack</div>
+              <div class="mt-1 text-sm" style="color:var(--ink)">Go, TypeScript, Python</div>
+            </div>
+            <div class="card rounded-xl p-4">
+              <div class="text-xs" style="color:var(--muted)">Data</div>
+              <div class="mt-1 text-sm" style="color:var(--ink)">Postgres, BigQuery, Kafka</div>
+            </div>
+            <div class="card rounded-xl p-4">
+              <div class="text-xs" style="color:var(--muted)">Cloud</div>
+              <div class="mt-1 text-sm" style="color:var(--ink)">GCP, AWS, Terraform</div>
+            </div>
+          </div>
+          <div class="mt-4 card rounded-xl p-4">
+            <div class="text-xs" style="color:var(--muted)">Summary</div>
+            <p class="mt-1 text-sm" style="color:var(--ink)">Engineer and analyst focused on reliable platforms, clean APIs, and humane UIs. Pragmatic, curious, steady.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (s, c=document)=>c.querySelector(s);
+    const $$ = (s, c=document)=>Array.from(c.querySelectorAll(s));
+
+    // Year
+    document.addEventListener('DOMContentLoaded', ()=> {
+      const y = $('#year'); if(y) y.textContent = new Date().getFullYear();
+    });
+
+    // Code rain
+    (function makeRain(){
+      const rain = $('#rain'); if(!rain) return;
+      const cols = 14;
+      for(let i=0;i<cols;i++){
+        const d = document.createElement('div');
+        d.className = 'rain-col';
+        const left = Math.random()*100;
+        const h = 120 + Math.random()*140;
+        const dur = 6 + Math.random()*5;
+        d.style.left = left+'%';
+        d.style.height = h+'px';
+        d.style.animationDuration = dur+'s';
+        d.style.animationDelay = (Math.random()*-dur)+'s';
+        rain.appendChild(d);
+      }
+    })();
+
+    // Glow toggle
+    let reduced=false;
+    $('#themeBtn').addEventListener('click', (e)=>{
+      reduced = !reduced;
+      document.body.style.filter = reduced ? 'saturate(.9) brightness(.96)' : 'none';
+      e.target.textContent = reduced ? 'Normal glow' : 'Reduce glow';
+    });
+
+    // Dim background
+    $('#colorMode')?.addEventListener('click', (e)=>{
+      const btn = e.currentTarget;
+      const dim = document.body.dataset.dim === '1';
+      document.body.dataset.dim = dim ? '0' : '1';
+      document.body.style.background = dim ? 'var(--bg)' : 'linear-gradient(180deg,#080612,#0A0E16 50%,#0B1120)';
+      if(btn) btn.textContent = dim ? 'Dim lights' : 'Brighten';
+    });
+
+    // Typewriter
+    const topics = [
+      "observability-first platforms",
+      "calm, robust APIs",
+      "humane tools for devs",
+      "resilient UIs under latency"
+    ];
+    let ti = 0, typing = true, n = 0;
+    const tEl = $('#typewriter');
+    function loop(){
+      if(!tEl) return;
+      const cur = topics[ti];
+      if(typing){
+        n++; tEl.textContent = cur.slice(0,n);
+        if(n>=cur.length){ typing=false; setTimeout(loop,1000); return; }
+        setTimeout(loop,40);
+      } else {
+        n--; tEl.textContent = cur.slice(0,n);
+        if(n<=0){ typing=true; ti=(ti+1)%topics.length; setTimeout(loop,250); return; }
+        setTimeout(loop,18);
+      }
+    } loop();
+
+    // Tabs filter
+    const tabs = $$('.tab-btn'); const cards = $$('#projectGrid .project');
+    tabs.forEach(tab=>{
+      tab.addEventListener('click', ()=>{
+        tabs.forEach(t=>t.classList.remove('tab-active'));
+        tab.classList.add('tab-active');
+        const f = tab.dataset.filter;
+        cards.forEach(c=>{
+          const tags = (c.dataset.tags||'').split(' ');
+          c.style.display = (f==='all' || !f || tags.includes(f)) ? '' : 'none';
+        });
+      });
+    });
+
+    // Case data
+    const cases = {
+      p1:{title:'HoloDash UI Kit', body:[
+        'Goal: Motion-first enterprise dashboard patterns.',
+        'Impact: 52% faster view builds; consistent UX.',
+        'Highlights: Theming API, skeletons, a11y interactions.'
+      ], link:'#'},
+      p2:{title:'StreamCraft ETL', body:[
+        'Goal: Realtime ETL with streaming validation.',
+        'Impact: 4x throughput; -38% data incidents.',
+        'Highlights: Autoscaling workers, lineage, backpressure.'
+      ], link:'#'},
+      p3:{title:'InsightWeave', body:[
+        'Goal: Interpretable anomaly detection.',
+        'Impact: 27% faster incident detection.',
+        'Highlights: narrative reports, exports.'
+      ], link:'#'},
+      p4:{title:'SpecForge', body:[
+        'Goal: Live API spec editing with guardrails.',
+        'Impact: -41% integration issues.',
+        'Highlights: mock servers, diff previews.'
+      ], link:'#'},
+      p5:{title:'QuantaQueue', body:[
+        'Goal: Sub‑ms dispatch with priority lanes.',
+        'Impact: stable p99 during bursts.',
+        'Highlights: lock‑free paths, metrics.'
+      ], link:'#'},
+      p6:{title:'PulseBoard', body:[
+        'Goal: Real‑time metrics with narratives.',
+        'Impact: exec‑level adoption.',
+        'Highlights: streaming viz, annotations.'
+      ], link:'#'}
+    };
+    const modal = $('#modal'), modalTitle=$('#modalTitle'), modalBody=$('#modalBody'), modalPrimary=$('#modalPrimary');
+    $$('.btn-case').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const c = cases[b.dataset.id];
+        if(!c) return;
+        modalTitle.textContent = c.title;
+        modalBody.innerHTML = '';
+        c.body.forEach(x=>{ const p=document.createElement('p'); p.textContent=x; modalBody.appendChild(p); });
+        modalPrimary.href = c.link;
+        modal.classList.remove('hidden'); setTimeout(()=> modal.classList.add('grid'),0);
+      });
+    });
+    $('#modalClose')?.addEventListener('click', ()=>{ modal.classList.add('hidden'); modal.classList.remove('grid'); });
+    modal?.addEventListener('click', (e)=>{ if(e.target===modal || e.target.classList.contains('backdrop')){ modal.classList.add('hidden'); modal.classList.remove('grid'); } });
+    $('#modalShare')?.addEventListener('click', async ()=>{
+      const data={title:modalTitle.textContent, url:location.href};
+      if(navigator.share){ try{ await navigator.share(data);}catch{} }
+      else { await navigator.clipboard.writeText(`${data.title} — ${data.url}`); alert('Link copied!'); }
+    });
+    $('#modalCopy')?.addEventListener('click', async ()=>{
+      const lines=Array.from(modalBody.children).map(p=>'- '+p.textContent).join('\n');
+      await navigator.clipboard.writeText(`${modalTitle.textContent}\n\n${lines}`); alert('Summary copied.');
+    });
+
+    // Articles
+    const articles = {
+      a1:{title:'SLOs That Actually Guide Work', content:[
+        'Tie SLOs to user journeys, not components.',
+        'Use error budgets to guide tradeoffs.',
+        'Surface in PRs, sprints, and on-call.'
+      ]},
+      a2:{title:'Event-Driven Without the Chaos', content:[
+        'Name streams by intent; own schemas.',
+        'Version thoughtfully; enforce contracts.',
+        'Bake idempotency + tracing early.'
+      ]},
+      a3:{title:'Latency: The Hidden Design System', content:[
+        'Design around time: progress, motion, choice.',
+        'Handle slowness explicitly to build trust.',
+        'Offer cancellation thoughtfully.'
+      ]}
+    };
+    const articleModal=$('#articleModal'), articleTitle=$('#articleTitle'), articleContent=$('#articleContent');
+    $$('.btn-read').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const a=articles[btn.dataset.article];
+        if(!a) return;
+        articleTitle.textContent=a.title;
+        articleContent.innerHTML='';
+        a.content.forEach(x=>{ const p=document.createElement('p'); p.textContent=x; articleContent.appendChild(p); });
+        articleModal.classList.remove('hidden'); setTimeout(()=> articleModal.classList.add('grid'),0);
+      });
+    });
+    $('#articleClose')?.addEventListener('click', ()=>{ articleModal.classList.add('hidden'); articleModal.classList.remove('grid'); });
+    articleModal?.addEventListener('click', (e)=>{ if(e.target===articleModal || e.target.classList.contains('backdrop')){ articleModal.classList.add('hidden'); articleModal.classList.remove('grid'); } });
+    $('#saveArticle')?.addEventListener('click', ()=>{
+      const saved=JSON.parse(localStorage.getItem('kvr_articles')||'[]');
+      saved.push({title:articleTitle.textContent, content:Array.from(articleContent.children).map(p=>p.textContent), ts:Date.now()});
+      localStorage.setItem('kvr_articles', JSON.stringify(saved));
+      alert('Saved offline to your browser.');
+    });
+    $('#shareArticle')?.addEventListener('click', async ()=>{
+      const data={title:articleTitle.textContent, text:articleContent.textContent, url:location.href};
+      if(navigator.share){ try{ await navigator.share(data);}catch{} }
+      else { await navigator.clipboard.writeText(`${data.title}\n${data.text}\n${data.url}`); alert('Copied to clipboard!'); }
+    });
+
+    // Resume modal + drag
+    const resumeModal=$('#resumeModal');
+    $('#viewResume')?.addEventListener('click', ()=>{ resumeModal.classList.remove('hidden'); setTimeout(()=> resumeModal.classList.add('grid'),0); });
+    $('#resumeClose')?.addEventListener('click', ()=>{ resumeModal.classList.add('hidden'); resumeModal.classList.remove('grid'); });
+    resumeModal?.addEventListener('click', (e)=>{ if(e.target===resumeModal || e.target.classList.contains('backdrop')){ resumeModal.classList.add('hidden'); resumeModal.classList.remove('grid'); } });
+    let dragEl=null;
+    $$('#resumeList .resume-item').forEach(li=>{
+      li.addEventListener('dragstart', ()=>{ dragEl=li; li.style.opacity='0.5'; });
+      li.addEventListener('dragend', ()=>{ dragEl=null; li.style.opacity='1'; });
+      li.addEventListener('dragover', (e)=>{ e.preventDefault(); const list=li.parentElement; const r=li.getBoundingClientRect(); const before=(e.clientY-r.top)<r.height/2; list.insertBefore(dragEl, before? li: li.nextSibling); });
+    });
+    $('#exportResume')?.addEventListener('click', ()=>{
+      const order=$$('#resumeList .resume-item').map(x=>x.textContent);
+      const blob=new Blob([JSON.stringify({highlights:order},null,2)],{type:'application/json'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a'); a.href=url; a.download='KATHY_V_RUADO_resume_highlights.json'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Photo upload persist
+    const input = document.getElementById('profileInput');
+    const imgEl = document.getElementById('profileImg');
+    const fallbackEl = document.getElementById('profileFallback');
+    const savedPhoto = localStorage.getItem('kvr_profile_photo');
+    if(savedPhoto){ imgEl.src=savedPhoto; imgEl.classList.remove('hidden'); if(fallbackEl) fallbackEl.style.display='none'; }
+    if(input){
+      input.addEventListener('change', (e)=>{
+        const f = e.target.files && e.target.files[0]; if(!f) return;
+        const reader=new FileReader();
+        reader.onload=()=>{
+          imgEl.src=reader.result; imgEl.classList.remove('hidden'); if(fallbackEl) fallbackEl.style.display='none';
+          try{ localStorage.setItem('kvr_profile_photo', reader.result); }catch{}
+        };
+        reader.readAsDataURL(f);
+      });
+    }
+
+    // Copy email
+    const email='hello@kathyvruado.dev';
+    $('#copyEmail')?.addEventListener('click', async ()=>{ await navigator.clipboard.writeText(email); alert('Email copied!'); });
+
+    // Print
+    $('#downloadCV')?.addEventListener('click', ()=> window.print());
+    $('#printBtn')?.addEventListener('click', ()=> window.print());
+
+    // Contact save (demo)
+    $('#contactForm')?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const [name, mail, subject, message] = Array.from(e.target.querySelectorAll('input, textarea')).map(x=>x.value);
+      const inbox = JSON.parse(localStorage.getItem('kvr_inbox')||'[]');
+      inbox.push({name, mail, subject, message, at:new Date().toISOString()});
+      localStorage.setItem('kvr_inbox', JSON.stringify(inbox));
+      $('#contactToast')?.classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // Sliders update
+    function bindSkill(k){
+      const r=$('#range-'+k), v=$('#val-'+k), b=$('#bar-'+k);
+      if(!r||!v||!b) return;
+      r.addEventListener('input', ()=>{ v.textContent=r.value+'%'; b.style.width=r.value+'%'; });
+    }
+    ['backend','frontend','data','devops'].forEach(bindSkill);
+
+    // Preloader control
+    const preloader=$('#preloader');
+    function showPreloader(duration=800){
+      preloader.classList.remove('hidden');
+      void preloader.offsetWidth;
+      setTimeout(()=> preloader.classList.add('hidden'), duration);
+    }
+    window.addEventListener('load', ()=> showPreloader(900));
+    $$('.nav-link').forEach(link=>{
+      link.addEventListener('click', (e)=>{
+        const href = link.getAttribute('href') || '';
+        if(href.startsWith('#')){
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if(target){
+            showPreloader(700);
+            setTimeout(()=> target.scrollIntoView({behavior:'smooth', block:'start'}), 150);
+          }
+        } else {
+          showPreloader(700);
+        }
+      });
+    });
+    window.addEventListener('hashchange', ()=> showPreloader(600));
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9805190522324045',t:'MTc1ODA3NTM0Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
